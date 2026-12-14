@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-15% Rescue — Fix &amp; harden your vibe-coded app</title>
+<meta name="description" content="Done-for-you rescue for apps built with Claude, Cursor, Lovable or Bolt: one concrete blocker fixed for 99 €, up to three for 199 €, Supabase hardening from 149 USD. Closed scope, tested delivery, no absolute-security promises.">
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--panel2:#172130;--ink:#eef4f8;--muted:#a7b6c4;--line:#263446;--accent:#7ee787;--accent2:#58c4dc;--warn:#ffb86b;--bad:#ff7b72;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(88,196,220,.18),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(126,231,135,.14),transparent 55%),var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--accent2)} .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,15,20,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px 18px;padding:14px 0;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--accent)}
+.nav nav{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.nav nav a{color:var(--muted);text-decoration:none;font-size:.95rem}.nav nav a:hover{color:var(--ink)}
+.lang button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}.lang button.active{color:#06210f;background:var(--accent);border-color:var(--accent);font-weight:700}
+.hero{padding:72px 0 44px}.eyebrow{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,5.2vw,3.7rem);line-height:1.08;margin:20px 0 16px;max-width:16ch}h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:62ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#06210f}.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.92rem}.trust span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(18,25,34,.7)}
+section{padding:48px 0}h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:0 0 12px;line-height:1.15}.sub{color:var(--muted);max-width:68ch;margin:0 0 28px}
+.grid{display:grid;gap:18px}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin:0 0 8px;font-size:1.15rem}.card p{color:var(--muted);margin:0}
+.icon{font-size:1.5rem;margin-bottom:12px}
+.price{font-size:2.4rem;font-weight:900;margin:10px 0 2px}.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.card ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}.card li{margin:6px 0}
+.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(126,231,135,.12)}
+.tag{display:inline-block;background:var(--accent);color:#06210f;font-weight:800;font-size:.78rem;border-radius:999px;padding:4px 10px;text-transform:uppercase;letter-spacing:.05em}
+.tag.blue{background:var(--accent2);color:#04222b}
+.terminal{background:#070b10;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.term-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.dot{width:11px;height:11px;border-radius:50%}.r{background:var(--bad)}.y{background:var(--warn)}.g{background:var(--accent)}
+.tabs{display:flex;gap:8px;margin-left:auto}.tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}.tabs button.active{background:var(--accent);color:#06210f;font-weight:800;border-color:var(--accent)}
+pre{margin:0;padding:20px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;white-space:pre-wrap}
+.bad{color:var(--bad)}.good{color:var(--accent)}.dim{color:var(--muted)}.warn{color:var(--warn)}
+.steps{counter-reset:step}.step{position:relative;padding-left:64px}.step::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#06210f;font-weight:900;display:grid;place-items:center}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+form.card label{display:block;font-weight:700;margin:16px 0 6px}form.card label:first-child{margin-top:0}
+input,select,textarea{width:100%;background:#0d141d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit}
+textarea{min-height:110px;resize:vertical}.hint{color:var(--muted);font-size:.9rem}
+button.btn{cursor:pointer;font:inherit;margin-top:20px}
+.note{border-left:4px solid var(--warn);background:rgba(255,184,107,.08);padding:16px 20px;border-radius:0 14px 14px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.92rem}
+@media(max-width:860px){.grid-3,.grid-2{grid-template-columns:1fr}.hero{padding-top:44px}.nav nav a{display:none}.nav nav a.keep{display:inline}}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">Last-15% <span>Rescue</span></div>
+  <nav aria-label="Main">
+    <a href="#problem" data-en="The problem" data-es="El problema">The problem</a>
+    <a href="#pricing" data-en="Pricing" data-es="Precios">Pricing</a>
+    <a href="#demo" data-en="Before / after" data-es="Antes / después">Before / after</a>
+    <a href="#faq">FAQ</a>
+    <a class="keep" href="#scope" data-en="Request a scope check" data-es="Pedir revisión de alcance">Request a scope check</a>
+    <span class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" id="lang-en" class="active">EN</button>
+      <button type="button" id="lang-es">ES</button>
+    </span>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="eyebrow" data-en="For Claude · Cursor · Lovable · Bolt apps" data-es="Para apps de Claude · Cursor · Lovable · Bolt">For Claude · Cursor · Lovable · Bolt apps</span>
+  <h1 data-en="Get your vibe-coded app across the finish line — <em>without leaking your data.</em>" data-es="Lleva tu app vibe-coded hasta la meta — <em>sin filtrar tus datos.</em>">Get your vibe-coded app across the finish line — <em>without leaking your data.</em></h1>
+  <p class="lead" data-en="Your app is 85% there. The last 15% is where it breaks: auth loops, Stripe webhooks that never land, deploys that fail, Supabase tables anyone can read. I fix one concrete blocker for a fixed price, with a closed scope agreed before we start and tests to prove it works." data-es="Tu app está al 85 %. El último 15 % es donde se rompe: bucles de auth, webhooks de Stripe que nunca llegan, despliegues que fallan, tablas de Supabase que cualquiera puede leer. Arreglo un bloqueo concreto por precio cerrado, con alcance acordado antes de empezar y pruebas que demuestran que funciona.">Your app is 85% there. The last 15% is where it breaks: auth loops, Stripe webhooks that never land, deploys that fail, Supabase tables anyone can read. I fix one concrete blocker for a fixed price, with a closed scope agreed before we start and tests to prove it works.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#scope" data-en="Request a scope check — no charge until approved" data-es="Pedir revisión de alcance — sin cargo hasta aprobar">Request a scope check — no charge until approved</a>
+    <a class="btn btn-ghost" href="demo.html" data-en="See the before / after demo" data-es="Ver la demo antes / después">See the before / after demo</a>
+  </div>
+  <div class="trust">
+    <span data-en="Fixed price, closed scope" data-es="Precio fijo, alcance cerrado">Fixed price, closed scope</span>
+    <span data-en="Delivery with tests" data-es="Entrega con pruebas">Delivery with tests</span>
+    <span data-en="1–3 working days for simple rescues" data-es="1–3 días laborables en rescates sencillos">1–3 working days for simple rescues</span>
+    <span data-en="No agency bloat" data-es="Sin humo de agencia">No agency bloat</span>
+  </div>
+</div>
+
+<section id="problem"><div class="wrap">
+  <h2 data-en="The last 15% is not a prompting problem" data-es="El último 15 % no es un problema de prompts">The last 15% is not a prompting problem</h2>
+  <p class="sub" data-en="AI builders are great at the first 85%. The rest is production plumbing — and it fails silently. These are the blockers I rescue:" data-es="Los constructores con IA hacen muy bien el primer 85 %. El resto es fontanería de producción, y falla en silencio. Estos son los bloqueos que rescato:">AI builders are great at the first 85%. The rest is production plumbing — and it fails silently. These are the blockers I rescue:</p>
+  <div class="grid grid-3">
+    <article class="card"><div class="icon" aria-hidden="true">🔐</div><h3 data-en="Auth that loops or leaks" data-es="Auth que entra en bucle o filtra">Auth that loops or leaks</h3><p data-en="Login redirects forever, sessions vanish on refresh, or protected pages render for anyone. Fixed and verified with role tests." data-es="El login redirige sin fin, la sesión se pierde al recargar o las páginas protegidas se ven sin sesión. Arreglado y verificado con tests de roles.">Login redirects forever, sessions vanish on refresh, or protected pages render for anyone. Fixed and verified with role tests.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">💳</div><h3 data-en="Stripe that never confirms" data-es="Stripe que nunca confirma">Stripe that never confirms</h3><p data-en="Checkout succeeds, the webhook doesn't, and paying users stay on the free plan. Signature checks, idempotency and plan updates wired properly." data-es="El checkout funciona, el webhook no, y los usuarios que pagan se quedan en el plan gratis. Firmas, idempotencia y actualización de plan bien conectados.">Checkout succeeds, the webhook doesn't, and paying users stay on the free plan. Signature checks, idempotency and plan updates wired properly.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">🚀</div><h3 data-en="Deploys &amp; open databases" data-es="Despliegues y bases de datos abiertas">Deploys &amp; open databases</h3><p data-en="Builds that pass locally and die in production — or Supabase RLS left wide open, so any user can read everyone else's rows." data-es="Builds que pasan en local y mueren en producción, o el RLS de Supabase abierto de par en par: cualquier usuario lee las filas de los demás.">Builds that pass locally and die in production — or Supabase RLS left wide open, so any user can read everyone else's rows.</p></article>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2 data-en="Fixed prices. Closed scope. No surprises." data-es="Precios fijos. Alcance cerrado. Sin sorpresas.">Fixed prices. Closed scope. No surprises.</h2>
+  <p class="sub" data-en="You describe the blocker, I confirm in writing whether it fits a tier before any payment. If it doesn't fit, I say so — I don't sell hours hoping it works out." data-es="Describes el bloqueo y confirmo por escrito si encaja en un nivel antes de cualquier pago. Si no encaja, lo digo: no vendo horas a ver si sale.">You describe the blocker, I confirm in writing whether it fits a tier before any payment. If it doesn't fit, I say so — I don't sell hours hoping it works out.</p>
+  <div class="grid grid-3">
+    <article class="card featured">
+      <span class="tag" data-en="Start here" data-es="Empieza aquí">Start here</span>
+      <h3 data-en="One-blocker rescue" data-es="Rescate de un bloqueo">One-blocker rescue</h3>
+      <div class="price">99&nbsp;€</div>
+      <p data-en="One concrete, reproducible blocker: auth, Stripe, deploy or RLS." data-es="Un bloqueo concreto y reproducible: auth, Stripe, deploy o RLS.">One concrete, reproducible blocker: auth, Stripe, deploy or RLS.</p>
+      <ul>
+        <li data-en="Scope confirmed in writing first" data-es="Alcance confirmado por escrito antes">Scope confirmed in writing first</li>
+        <li data-en="Documented patch + files changed" data-es="Parche documentado + archivos tocados">Documented patch + files changed</li>
+        <li data-en="Tests proving the fix" data-es="Pruebas que demuestran el arreglo">Tests proving the fix</li>
+        <li data-en="Known limitations stated honestly" data-es="Limitaciones conocidas, dichas con honestidad">Known limitations stated honestly</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="tag blue" data-en="Most complete" data-es="Más completo">Most complete</span>
+      <h3 data-en="Triple rescue" data-es="Rescate triple">Triple rescue</h3>
+      <div class="price">199&nbsp;€</div>
+      <p data-en="Up to three related problems in the same area of your app." data-es="Hasta tres problemas relacionados en la misma zona de tu app.">Up to three related problems in the same area of your app.</p>
+      <ul>
+        <li data-en="Everything in the 99&nbsp;€ rescue" data-es="Todo lo del rescate de 99&nbsp;€">Everything in the 99&nbsp;€ rescue</li>
+        <li data-en="Regression check on neighbouring flows" data-es="Revisión de regresión en flujos vecinos">Regression check on neighbouring flows</li>
+        <li data-en="Short handover note: what broke and why" data-es="Nota breve de entrega: qué se rompió y por qué">Short handover note: what broke and why</li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="tag blue" data-en="Add-on" data-es="Ampliación">Add-on</span>
+      <h3 data-en="Supabase hardening" data-es="Blindaje Supabase">Supabase hardening</h3>
+      <div class="price">149–299&nbsp;<small>USD</small></div>
+      <p data-en="Pre-launch audit + patch of your Supabase setup, before real users and payments arrive." data-es="Auditoría + parche pre-lanzamiento de tu Supabase, antes de que lleguen usuarios y pagos reales.">Pre-launch audit + patch of your Supabase setup, before real users and payments arrive.</p>
+      <ul>
+        <li><strong>149&nbsp;USD</strong> — <span data-en="audit + RLS/policy patch" data-es="auditoría + parche de RLS/políticas">audit + RLS/policy patch</span></li>
+        <li><strong>299&nbsp;USD</strong> — <span data-en="audit + patch + role tests (anon / user / admin)" data-es="auditoría + parche + tests de roles (anon / usuario / admin)">audit + patch + role tests (anon / user / admin)</span></li>
+        <li data-en="Findings report with severity" data-es="Informe de hallazgos con severidad">Findings report with severity</li>
+      </ul>
+    </article>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
+    <article class="card"><h3 data-en="✅ Included" data-es="✅ Incluido">✅ Included</h3>
+      <ul>
+        <li data-en="Diagnosis of the agreed blocker" data-es="Diagnóstico del bloqueo acordado">Diagnosis of the agreed blocker</li>
+        <li data-en="Fix in your stack, documented patch" data-es="Arreglo en tu stack, parche documentado">Fix in your stack, documented patch</li>
+        <li data-en="Reproducible tests / verification steps" data-es="Pruebas reproducibles / pasos de verificación">Reproducible tests / verification steps</li>
+        <li data-en="Honest list of what remains risky" data-es="Lista honesta de lo que sigue siendo riesgo">Honest list of what remains risky</li>
+      </ul></article>
+    <article class="card"><h3 data-en="🚫 Not included" data-es="🚫 No incluido">🚫 Not included</h3>
+      <ul>
+        <li data-en="Rebuilding your app or redesigning it" data-es="Reconstruir tu app o rediseñarla">Rebuilding your app or redesigning it</li>
+        <li data-en="Absolute-security guarantees or certifications" data-es="Garantías absolutas de seguridad ni certificaciones">Absolute-security guarantees or certifications</li>
+        <li data-en="Third-party service fees (Stripe, Supabase, hosting…)" data-es="Costes de servicios externos (Stripe, Supabase, hosting…)">Third-party service fees (Stripe, Supabase, hosting…)</li>
+        <li data-en="Indefinite maintenance or 24/7 support" data-es="Mantenimiento indefinido ni soporte 24/7">Indefinite maintenance or 24/7 support</li>
+      </ul></article>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2 data-en="Before / after: the open-database classic" data-es="Antes / después: el clásico de la base de datos abierta">Before / after: the open-database classic</h2>
+  <p class="sub" data-en="A fictitious example, based on the most common vibe-coding failure: Row Level Security disabled, so the public anon key can read every customer's rows. Toggle to see the fix and its tests. Full walkthrough in the <a href='demo.html'>demo page</a>." data-es="Ejemplo ficticio, basado en el fallo más común del vibe-coding: Row Level Security desactivado, así que la clave pública anon lee las filas de todos los clientes. Cambia la pestaña para ver el arreglo y sus tests. Recorrido completo en la <a href='demo.html'>página demo</a>.">A fictitious example, based on the most common vibe-coding failure: Row Level Security disabled, so the public anon key can read every customer's rows. Toggle to see the fix and its tests. Full walkthrough in the <a href="demo.html">demo page</a>.</p>
+  <div class="terminal" role="region" aria-label="Before and after terminal demo">
+    <div class="term-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>demo-app — fictitious data</span>
+      <span class="tabs">
+        <button type="button" id="tab-before" class="active" aria-pressed="true">Before</button>
+        <button type="button" id="tab-after" aria-pressed="false">After</button>
+      </span>
+    </div>
+    <pre id="term-before"><span class="dim">$</span> curl "$SUPABASE_URL/rest/v1/orders?select=*" -H "apikey: $ANON_KEY"
+<span class="bad">✗ 200 OK — 1,284 rows returned to an anonymous visitor</span>
+<span class="bad">✗ customer emails, addresses and order totals exposed</span>
+<span class="warn">! RLS disabled on table "orders" — the AI turned it off to "make it work"</span>
+<span class="dim">$</span> login as user A → refresh
+<span class="bad">✗ session lost, redirect loop /login → /dashboard → /login</span></pre>
+    <pre id="term-after" hidden><span class="dim">$</span> psql -f fix_rls.sql
+<span class="good">✓ RLS enabled on "orders"</span>
+<span class="good">✓ policy: users read only their own rows (auth.uid() = user_id)</span>
+<span class="dim">$</span> npm run test:roles
+<span class="good">✓ anon: 0 rows</span>
+<span class="good">✓ user A: sees only A's orders</span>
+<span class="good">✓ user B: cannot read or update A's orders</span>
+<span class="good">✓ login persists across refresh — no redirect loop</span>
+<span class="dim">4/4 checks passed · patch + limitations documented</span></pre>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2 data-en="How it works" data-es="Cómo funciona">How it works</h2>
+  <p class="sub" data-en="No calls required, no retainer, no open-ended hourly meter." data-es="Sin llamadas obligatorias, sin permanencia, sin contador de horas abierto.">No calls required, no retainer, no open-ended hourly meter.</p>
+  <div class="grid grid-3 steps">
+    <article class="card step"><h3 data-en="Scope check (free)" data-es="Revisión de alcance (gratis)">Scope check (free)</h3><p data-en="Send the form below: stack, what's broken, how to reproduce it. I reply with a fixed tier — or an honest “this doesn't fit”." data-es="Envía el formulario: stack, qué falla y cómo reproducirlo. Respondo con un nivel fijo o un honesto «esto no encaja».">Send the form below: stack, what's broken, how to reproduce it. I reply with a fixed tier — or an honest “this doesn't fit”.</p></article>
+    <article class="card step"><h3 data-en="Fix with tests" data-es="Arreglo con pruebas">Fix with tests</h3><p data-en="You grant repo access (or send the relevant files). I patch, test, and document exactly what changed." data-es="Das acceso al repo (o envías los archivos necesarios). Parcheo, pruebo y documento exactamente qué cambió.">You grant repo access (or send the relevant files). I patch, test, and document exactly what changed.</p></article>
+    <article class="card step"><h3 data-en="Handover" data-es="Entrega">Handover</h3><p data-en="You get the patch, the test results and the remaining-risk list. Simple rescues land in 1–3 working days." data-es="Recibes el parche, los resultados de las pruebas y la lista de riesgos restantes. Rescates sencillos en 1–3 días laborables.">You get the patch, the test results and the remaining-risk list. Simple rescues land in 1–3 working days.</p></article>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary data-en="Can you fix any project?" data-es="¿Puedes arreglar cualquier proyecto?">Can you fix any project?</summary>
+    <p data-en="No — and anyone who promises that is selling you hope. I only accept concrete, reproducible blockers in auth, Stripe, deploy or Supabase/RLS that fit the tiers above. The scope check exists to say no early and for free." data-es="No, y quien prometa eso vende esperanza. Solo acepto bloqueos concretos y reproducibles de auth, Stripe, deploy o Supabase/RLS que encajen en los niveles de arriba. La revisión de alcance sirve para decir que no pronto y gratis.">No — and anyone who promises that is selling you hope. I only accept concrete, reproducible blockers in auth, Stripe, deploy or Supabase/RLS that fit the tiers above. The scope check exists to say no early and for free.</p></details>
+  <details><summary data-en="Is my app “secure” after the hardening?" data-es="¿Mi app queda «segura» tras el blindaje?">Is my app “secure” after the hardening?</summary>
+    <p data-en="It will be materially harder to break in the areas checked, with tests to prove it — but no honest person can guarantee absolute security, and this is not a full penetration test or a certification. You get a findings report stating exactly what was checked and what was not." data-es="Será bastante más difícil de romper en las zonas revisadas, con tests que lo demuestran, pero nadie honesto puede garantizar seguridad absoluta, y esto no es un pentest completo ni una certificación. Recibes un informe con lo revisado y lo no revisado, sin maquillaje.">It will be materially harder to break in the areas checked, with tests to prove it — but no honest person can guarantee absolute security, and this is not a full penetration test or a certification. You get a findings report stating exactly what was checked and what was not.</p></details>
+  <details><summary data-en="What do you need from me?" data-es="¿Qué necesitas de mí?">What do you need from me?</summary>
+    <p data-en="A way to reproduce the problem, and access to the code (repo invite or the relevant files). Never send passwords or secret keys by email — use your platform's invite system or a secrets manager." data-es="Una forma de reproducir el problema y acceso al código (invitación al repo o los archivos necesarios). Nunca envíes contraseñas ni claves secretas por correo: usa las invitaciones de tu plataforma o un gestor de secretos.">A way to reproduce the problem, and access to the code (repo invite or the relevant files). Never send passwords or secret keys by email — use your platform's invite system or a secrets manager.</p></details>
+  <details><summary data-en="How fast?" data-es="¿Cuánto tardas?">How fast?</summary>
+    <p data-en="Simple one-blocker rescues: 1–3 working days once scope and access are confirmed. If your case needs more, you'll know before paying, not after." data-es="Rescates sencillos de un bloqueo: 1–3 días laborables desde que se confirman alcance y acceso. Si tu caso necesita más, lo sabrás antes de pagar, no después.">Simple one-blocker rescues: 1–3 working days once scope and access are confirmed. If your case needs more, you'll know before paying, not after.</p></details>
+  <details><summary data-en="What if the blocker turns out to be bigger?" data-es="¿Y si el bloqueo resulta ser más grande?">What if the blocker turns out to be bigger?</summary>
+    <p data-en="I stop and tell you, with evidence. You can upgrade to the 199&nbsp;€ tier, take the diagnosis and walk away, or agree a new closed scope. No silent scope creep, no surprise invoice." data-es="Paro y te lo digo, con evidencia. Puedes subir al nivel de 199&nbsp;€, quedarte el diagnóstico e irte, o acordar un nuevo alcance cerrado. Sin crecimiento silencioso ni factura sorpresa.">I stop and tell you, with evidence. You can upgrade to the 199&nbsp;€ tier, take the diagnosis and walk away, or agree a new closed scope. No silent scope creep, no surprise invoice.</p></details>
+</div></section>
+
+<section id="scope"><div class="wrap">
+  <h2 data-en="Request a scope check" data-es="Pide una revisión de alcance">Request a scope check</h2>
+  <p class="sub" data-en="No charge until you approve a fixed tier in writing. This form opens your email app with everything pre-filled — nothing is sent anywhere else." data-es="Sin cargo hasta que apruebes un nivel fijo por escrito. Este formulario abre tu correo con todo relleno; no se envía nada a ningún otro sitio.">No charge until you approve a fixed tier in writing. This form opens your email app with everything pre-filled — nothing is sent anywhere else.</p>
+  <!-- TODO before publishing: replace the placeholder address in the script below with the real contact inbox. -->
+  <form class="card" id="triage">
+    <label for="f-name" data-en="Your name" data-es="Tu nombre">Your name</label>
+    <input id="f-name" name="name" autocomplete="name" required>
+    <label for="f-email" data-en="Your email" data-es="Tu correo">Your email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+    <label for="f-stack" data-en="Stack / builder" data-es="Stack / constructor">Stack / builder</label>
+    <select id="f-stack" name="stack">
+      <option>Claude Code</option><option>Cursor</option><option>Lovable</option><option>Bolt</option>
+      <option data-en="Other / mixed" data-es="Otro / mixto">Other / mixed</option>
+    </select>
+    <label for="f-tier" data-en="Tier you're considering" data-es="Nivel que te interesa">Tier you're considering</label>
+    <select id="f-tier" name="tier">
+      <option>99 € — one blocker</option>
+      <option>199 € — up to three related problems</option>
+      <option>149 USD — Supabase audit + patch</option>
+      <option>299 USD — Supabase audit + patch + role tests</option>
+      <option data-en="Not sure — advise me" data-es="No lo sé — asesórame">Not sure — advise me</option>
+    </select>
+    <label for="f-url" data-en="App URL or repo (optional)" data-es="URL de la app o repo (opcional)">App URL or repo (optional)</label>
+    <input id="f-url" name="url" type="url" placeholder="https://…">
+    <label for="f-problem" data-en="What's broken? How do I reproduce it?" data-es="¿Qué falla? ¿Cómo lo reproduzco?">What's broken? How do I reproduce it?</label>
+    <textarea id="f-problem" name="problem" required placeholder="e.g. Login works, but refreshing /dashboard kicks me back to /login. Supabase auth + Next.js…"></textarea>
+    <p class="hint" data-en="⚠️ Never paste passwords, secret keys or customer data here." data-es="⚠️ Nunca pegues aquí contraseñas, claves secretas ni datos de clientes.">⚠️ Never paste passwords, secret keys or customer data here.</p>
+    <button class="btn btn-primary" type="submit" data-en="Open email with my scope check" data-es="Abrir correo con mi revisión">Open email with my scope check</button>
+    <p class="hint" id="form-note" hidden></p>
+  </form>
+  <p class="note" style="margin-top:18px" data-en="Honest limits: this is a focused rescue and hardening service, not a full penetration test, not a certification, and not a guarantee of absolute security. Scope is always closed in writing before work starts." data-es="Límites honestos: esto es un servicio focalizado de rescate y blindaje, no un pentest completo, no una certificación y no una garantía de seguridad absoluta. El alcance siempre se cierra por escrito antes de empezar.">Honest limits: this is a focused rescue and hardening service, not a full penetration test, not a certification, and not a guarantee of absolute security. Scope is always closed in writing before work starts.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p data-en="Last-15% Rescue — fixed-price fixes for AI-built apps. Demo data on this page is fictitious." data-es="Rescate del último 15 % — arreglos a precio fijo para apps hechas con IA. Los datos de la demo de esta página son ficticios.">Last-15% Rescue — fixed-price fixes for AI-built apps. Demo data on this page is fictitious.</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  // TODO before publishing: set the real contact inbox.
+  var CONTACT_EMAIL = "alberto.lopez.monzon.14@gmail.com";
+
+  // Language toggle (EN default, ES on demand)
+  var btnEn = document.getElementById("lang-en"), btnEs = document.getElementById("lang-es");
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var txt = el.getAttribute("data-" + lang);
+      if (txt) el.innerHTML = txt;
+    });
+    btnEn.classList.toggle("active", lang === "en");
+    btnEs.classList.toggle("active", lang === "es");
+    try { localStorage.setItem("rescue-lang", lang); } catch(e){}
+  }
+  btnEn.addEventListener("click", function(){ setLang("en"); });
+  btnEs.addEventListener("click", function(){ setLang("es"); });
+  try { if (localStorage.getItem("rescue-lang") === "es") setLang("es"); } catch(e){}
+
+  // Before / after terminal tabs
+  var tabBefore = document.getElementById("tab-before"), tabAfter = document.getElementById("tab-after");
+  var preBefore = document.getElementById("term-before"), preAfter = document.getElementById("term-after");
+  function show(which){
+    var before = which === "before";
+    preBefore.hidden = !before; preAfter.hidden = before;
+    tabBefore.classList.toggle("active", before); tabAfter.classList.toggle("active", !before);
+    tabBefore.setAttribute("aria-pressed", String(before));
+    tabAfter.setAttribute("aria-pressed", String(!before));
+  }
+  tabBefore.addEventListener("click", function(){ show("before"); });
+  tabAfter.addEventListener("click", function(){ show("after"); });
+
+  // Triage form -> pre-filled email (no backend)
+  document.getElementById("triage").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    // Use elements.namedItem: form.name would shadow the "name" field.
+    var val = function(n){ return f.elements.namedItem(n).value; };
+    var subject = "Scope check — " + val("tier");
+    var body = [
+      "Name: " + val("name"),
+      "Email: " + val("email"),
+      "Stack / builder: " + val("stack"),
+      "Tier: " + val("tier"),
+      "App URL / repo: " + (val("url") || "-"),
+      "",
+      "What's broken / how to reproduce:",
+      val("problem")
+    ].join("\n");
+    var note = document.getElementById("form-note");
+    if (CONTACT_EMAIL.indexOf("REPLACE_WITH") === 0) {
+      note.hidden = false;
+      note.textContent = "⚠️ Contact inbox not configured yet (placeholder). Copy your message and send it once the address is live:\n\n" + subject + "\n\n" + body;
+      note.style.whiteSpace = "pre-wrap";
+      return;
+    }
+    window.location.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
